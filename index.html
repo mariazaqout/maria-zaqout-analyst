@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="short">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Zaqout, data and business analyst</title>
+<meta name="description" content="Make a business decision, then see what the data says. Analysis and business-analysis work by Maria Zaqout.">
+<meta property="og:title" content="You can call 500 customers. Who do you call?">
+<meta property="og:description" content="Data and business analysis by Maria Zaqout. Decide first, then see the data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234B3FD6'/%3E%3Ccircle cx='10' cy='21' r='4' fill='%23fff'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%23FF8A73'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="#top">Maria Zaqout</a>
+  <nav aria-label="Sections"><a href="#retention">Data</a><a href="#admyrix">Business</a><a href="#proof">Skills</a><a href="#contact">Contact</a></nav>
+  <div class="depth" role="group" aria-label="How much detail to show">
+    <button type="button" data-set="short" aria-pressed="true">30 seconds</button><button type="button" data-set="long" aria-pressed="false">5 minutes</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="ask">
+    <p class="who">I'm a data and business analyst with a software engineering degree. This is how I work, so try it:</p>
+    <h1>You can call 500&nbsp;customers before they leave. Who do you call?</h1>
+    <div class="choices" role="group" aria-label="Choose who to call">
+      <button type="button" data-pick="pay" aria-pressed="false"><b>The highest payers</b><span>Protect the most revenue</span></button>
+      <button type="button" data-pick="new" aria-pressed="false"><b>The newest customers</b><span>Catch them early</span></button>
+      <button type="button" data-pick="rule" aria-pressed="false"><b>One simple rule</b><span>Monthly contract, fiber, no tech support</span></button>
+      <button type="button" data-pick="model" aria-pressed="false"><b>A machine learning score</b><span>Let the model rank everyone</span></button>
+    </div>
+  </div>
+  <figure class="cloud">
+    <canvas id="cloud" role="img" aria-label="Three-dimensional plot of 7,043 customers by months as a customer, monthly charge and contract type"></canvas>
+    <figcaption>
+      <span id="legend">Each dot is one of 7,043 customers. Drag to turn.</span>
+    </figcaption>
+  </figure>
+  <div class="verdict" id="verdict" aria-live="polite" hidden>
+    <p class="score"><strong id="vnum"></strong> <span id="vtxt"></span></p>
+    <p id="vwhy"></p>
+    <div class="bars" id="bars" aria-label="Customers who were leaving, out of 500 calls, for each choice"></div>
+  </div>
+</section>
+
+<section class="case" id="retention">
+  <header><h2>I'd ship the simple rule, not the model</h2>
+  <p class="lede">The rule finds 383 leaving customers in 500 calls and the model finds 386. For three extra customers, a team would take on a model to run, monitor and explain. The rule is one filter that the call centre can check.</p></header>
+  <div class="split">
+    <div>
+      <h3>Highest payers is worse than random</h3>
+      <p>A random list would reach about 133 people who were leaving. Calling the top payers reaches 104, because three in four of them are on yearly contracts.</p>
+    </div>
+    <div>
+      <h3>What I'd do on Monday</h3>
+      <p>Call 400 from the rule and hold back 100 matching customers at random. The data shows who leaves, not whether a call keeps them. Only the held-back group can answer that.</p>
+    </div>
+  </div>
+  <div class="deep">
+    <h3>The first answer was wrong</h3>
+    <p class="measure">Churn climbs with price across the whole customer base, so "we're too expensive" looks right. Split it by internet type and the pattern flips: inside DSL and inside fiber, customers who pay more leave less. The product was hiding behind the price.</p>
+    <div class="flip" role="group" aria-label="Choose how to view churn by price">
+      <button type="button" data-flip="all" aria-pressed="true">All customers</button><button type="button" data-flip="split" aria-pressed="false">Split by internet type</button>
+    </div>
+    <div id="price" class="chart"></div>
+    <h3>Does the rule hold up on customers it hasn't seen?</h3>
+    <p class="measure">I chose the segment using half the customers and tested it on the other half, 200 times. The same segment came out on top every time. It found 77% leaving customers per list, the same as the model, and top payers found 21%.</p>
+    <details><summary>Show the SQL</summary>
+<pre><code>SELECT customerID, tenure, MonthlyCharges
+FROM customers
+WHERE Contract = 'Month-to-month'
+  AND InternetService = 'Fiber optic'
+  AND TechSupport = 'No'
+ORDER BY tenure, customerID
+LIMIT 500;</code></pre></details>
+    <p class="note">Data: IBM's public Telco Customer Churn sample, a fictional company. It is a single snapshot with no dates, so this ranks customers and doesn't forecast when they leave. <a href="analysis/targeting.sql">Full SQL</a>, <a href="analysis/analysis.py">Python script</a>, <a href="https://github.com/IBM/telco-customer-churn-on-icp4d">source data</a>.</p>
+  </div>
+</section>
+
+<section class="case" id="arabic">
+  <header><h2>Two AI models look equal in Arabic until you count the errors</h2>
+  <p class="lede">I wrote 25 Arabic prompts and scored both models' answers on six criteria. Average scores sit close together. The error log doesn't: Model 2 collected 22 penalty points against 11.</p></header>
+  <div id="errors" class="chart"></div>
+  <h3 class="ask2">Which one would you ship? It depends on the product.</h3>
+  <div class="flip" role="group" aria-label="Choose a product">
+    <button type="button" data-prod="bank" aria-pressed="true">Banking help for older users</button><button type="button" data-prod="mail" aria-pressed="false">Email drafting</button><button type="button" data-prod="chat" aria-pressed="false">Chat in Levantine dialect</button>
+  </div>
+  <div class="call" id="call" aria-live="polite"></div>
+  <div class="deep">
+    <h3>How far I trust this</h3>
+    <p class="measure">One evaluator and 25 prompts show patterns, not proof. Each model answered all prompts in one conversation, and one had memory switched on. The next run fixes both and adds a second rater. Answers were shown in random A/B order to limit bias.</p>
+    <p class="note">Prompts, rubric, every score and the report script are <a href="https://github.com/mariazaqout/arabic-llm-eval">on GitHub</a>. Models are anonymised and were tested in November 2026.</p>
+  </div>
+</section>
+
+<section class="case" id="admyrix">
+  <header><h2>Teams keep their code and lose the reasons behind it</h2>
+  <p class="lede">Admyrix is my own product. It answers "why did we do it this way?" with the decision, its owner and the alternatives. I lead the product side: the problem, the requirements and what success means.</p></header>
+  <div class="flow">
+    <div><h3>Today</h3><ol><li>A new engineer asks why a system works this way</li><li>They search Slack, GitHub and old documents</li><li>They look for the person who decided</li><li class="bad">That person has left, so the team decides again</li></ol></div>
+    <div><h3>With Admyrix</h3><ol><li>The engineer asks in plain language</li><li>The answer shows the decision, owner and alternatives</li><li>They open the original source to check it</li><li class="good">Work continues from what the team already knows</li></ol></div>
+  </div>
+  <div class="deep">
+    <div class="split">
+      <div><h3>One requirement, written to be tested</h3>
+      <p>As an engineer joining a team, I want to ask why a decision was made, so that I don't reopen it by accident.</p>
+      <ul><li>Every answer links to at least one source</li><li>The answer names the decision owner and date</li><li>With no source, it says so and doesn't guess</li><li>People only see sources they already have access to</li></ul></div>
+      <div><h3>What I'd measure in a pilot</h3>
+      <ul><li>Time from question to trusted answer</li><li>Share of answers where someone opens the source</li><li>Questions that still end in "ask a colleague"</li></ul>
+      <p>If the last one doesn't fall, the product isn't working, however good the answers look.</p></div>
+    </div>
+    <figure class="shot"><img src="img/admyrix-ask.jpg" width="788" height="463" loading="lazy" alt="Admyrix answering why PostgreSQL was chosen, with the decision number, owner and alternatives"><figcaption>The ask screen on <a href="https://www.admyrix.com">admyrix.com</a>, with sample data. The product is early: conversations with teams, no paying customers yet.</figcaption></figure>
+  </div>
+</section>
+
+<section class="case" id="delivery">
+  <header><h2>Clear requirements show up in the calendar</h2>
+  <p class="lede">From 2024 to 2026 I was the main requirements analyst across five or more software projects at a UAE company. Client names stay private.</p></header>
+  <dl class="results">
+    <div><dt>New team members up to speed</dt><dd><b>3 days</b>, from 2 weeks</dd><dd class="how">One standard for user stories, acceptance criteria and process flows.</dd></div>
+    <div><dt>Manual review time on a government compliance platform</dt><dd><b>About 40% less</b></dd><dd class="how">Mapped the current process, then redesigned it with the regulator's reporting needs in mind.</dd></div>
+    <div><dt>Rework caused by unclear requirements</dt><dd><b>About 35% less</b></dd><dd class="how">Same standard, applied to every team.</dd></div>
+    <div><dt>A paused product with several teams</dt><dd><b>Moving again in a week</b></dd><dd class="how">Gap analysis first, then a new workflow. It avoided an estimated three more months of delay.</dd></div>
+  </dl>
+</section>
+
+<section class="case" id="proof">
+  <header><h2>Skills, and where to check them</h2></header>
+  <table>
+    <thead><tr><th scope="col">Skill</th><th scope="col">Where I used it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">SQL and Python</th><td><a href="#retention">Retention calls</a>: query, fair test and script are all downloadable</td></tr>
+      <tr><th scope="row">Designing a metric</th><td><a href="#arabic">Arabic AI evaluation</a>: rubric, error codes and severity weights</td></tr>
+      <tr><th scope="row">Power BI, Excel and KPIs</th><td>KPIs and business logic behind custom dashboards for an AI-powered SaaS client</td></tr>
+      <tr><th scope="row">Requirements and process mapping</th><td><a href="#admyrix">Admyrix</a>, plus 15 or more BRD and PRD documents used by engineering teams</td></tr>
+      <tr><th scope="row">Stakeholders and UAT</th><td>Main link between the CEO, clients and three or more engineering teams</td></tr>
+      <tr><th scope="row">Arabic and English</th><td>Native Arabic, fluent English. <a href="https://maria-portfolio-blue.vercel.app/">Language portfolio</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Certified: Data Analyst Associate, AWS Certified Cloud Practitioner, Cybersecurity Foundations. Bachelor of Software Engineering, Al Azhar University of Gaza, 2025.</p>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Have a decision that's stuck on the data?</h2>
+  <p>I'm open to data analyst and business analyst roles, remote or with relocation.</p>
+  <p class="links"><a class="main" href="mailto:mariazaqout377@gmail.com">Email me</a><a href="Maria-Zaqout-CV.pdf">Download my CV</a><a href="https://www.linkedin.com/in/maria-zaqout">LinkedIn</a><a href="https://github.com/mariazaqout">GitHub</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
