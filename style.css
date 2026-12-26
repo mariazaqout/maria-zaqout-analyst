@@ -69,3 +69,4 @@ footer{background:#17133A;color:#fff;display:flex;flex-wrap:wrap;gap:.8rem 2rem;
   #planwhy,#hitwhy,#memwhy,#revwhy{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.flat header{position:absolute}.flat .stop{padding:2.5rem 0}.flat .stop:first-of-type{padding-top:6rem}.flat .panel{padding:0}.flat .panel h2.mine{display:block!important;font-size:1.7rem;margin-top:1.25rem}
