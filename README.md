@@ -1,11 +1,11 @@
-# Maria Zaqout: data and business analyst portfolio
+# The street: Maria Zaqout, data and business analyst
 
-Static site, no build step. Open `index.html` through any web server.
+A street of businesses, each with a problem. Look at it the way everyone does, or the way an analyst does.
 
-- `analysis/targeting.sql`: queries behind the "who do you call?" case
-- `analysis/analysis.py`: compares the targeting rules and tests them on unseen customers
-- `data/customers.json`: output of the script, used by the 3D plot
+- `src/`: Three.js scene, page logic and the café profit model (`maths.js`)
+- `analysis/targeting.sql`, `analysis/analysis.py`: the phone company case, including a test on unseen customers
+- `app.js`: built from `src/` with `cd src && npm install && npm run build`
 
-Data: IBM's public [Telco Customer Churn sample](https://github.com/IBM/telco-customer-churn-on-icp4d) (fictional company). Run `python analysis/analysis.py telco.csv data/customers.json` to rebuild.
+The café is invented and its assumptions are shown on the page. The phone company uses IBM's public [Telco Customer Churn sample](https://github.com/IBM/telco-customer-churn-on-icp4d), a fictional company. Run `python analysis/analysis.py telco.csv out.json` to repeat it.
 
-Fonts: Bricolage Grotesque and IBM Plex Sans, both under the SIL Open Font License.
+Fonts: Gabarito and Onest, both under the SIL Open Font License. 3D: Three.js, MIT License.
